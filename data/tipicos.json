@@ -1,0 +1,10 @@
+{
+  "_aviso": "Valores PROVISORIOS de ejemplo. Reemplazar por los de la norma (p. ej. Anexo 7.1 del Pliego RIC N.º 7) y anotar la fuente. Este archivo es editable.",
+  "motor_hasta_5_5hp":  { "nombre": "Motor hasta 5,5 HP",  "eta": 0.85, "cos": 0.82, "fuente": "provisorio" },
+  "motor_7_5_a_10hp":   { "nombre": "Motor 7,5 a 10 HP",   "eta": 0.87, "cos": 0.84, "fuente": "provisorio" },
+  "motor_15hp_o_mas":   { "nombre": "Motor 15 HP o más",   "eta": 0.90, "cos": 0.86, "fuente": "provisorio" },
+  "aire_acondicionado": { "nombre": "Aire acondicionado",  "cos": 0.90, "fuente": "provisorio" },
+  "iluminacion_hm":     { "nombre": "Iluminación HM",      "cos": 0.70, "fuente": "provisorio" },
+  "alumbrado_enchufes": { "nombre": "Alumbrado y enchufes","cos": 0.93, "fuente": "provisorio" },
+  "resistivo":          { "nombre": "Carga resistiva",     "cos": 1.00, "fuente": "provisorio" }
+}
