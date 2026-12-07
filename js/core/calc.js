@@ -2,24 +2,33 @@
 export const SQ3 = Math.sqrt(3);
 const ok = x => x !== undefined && x !== null && x !== "" && !Number.isNaN(+x);
 
+import { DEF, compilar } from "./formulas.js";
+const cache = new Map();
+const ev = (cfg, key, vals) => {
+  const ex = cfg.formulas[key], ck = ex + "|" + Object.keys(cfg.constantes).join();
+  let f = cache.get(ck); if (!f) { f = compilar(ex, Object.keys(cfg.constantes)); cache.set(ck, f); }
+  const r = f({ ...cfg.constantes, ...vals }); return Number.isFinite(r) ? r : NaN;
+};
 // Completa una carga con lo que falte: ingresado > típico > calculado. Registra el origen de cada dato.
-export function resolver(c, tip, V) {
-  const v = {}, o = {}, t = tip?.[c.tipo] || {};
+// eta se guarda como fracción (0,895). Las fórmulas vienen de cfg (editables).
+export function resolver(c, tip, V, cfg = DEF) {
+  cfg = { constantes: { ...DEF.constantes, ...cfg.constantes }, formulas: { ...DEF.formulas, ...cfg.formulas } };
+  const v = {}, o = {}, err = [], t = tip?.[c.tipo] || {};
   for (const k in c.in) if (ok(c.in[k])) { v[k] = +c.in[k]; o[k] = "ing"; }
-  const set = (k, x, or) => { v[k] = x; o[k] = or; };
-  const U = c.fases == 3 ? V.ll : V.ln, k3 = c.fases == 3 ? SQ3 : 1;
+  const set = (k, x, or) => { if (Number.isFinite(x)) { v[k] = x; o[k] = or; } };
+  const tri = c.fases == 3, U = tri ? V.ll : V.ln, calc = (k, key) => { try { set(k, ev(cfg, key, { ...v, U }), "calc"); } catch (e) { err.push(key + ": " + e.message); } };
   if (!ok(v.cos) && ok(t.cos)) set("cos", t.cos, "tip");
   if (!ok(v.P)) {
-    if (ok(v.HP)) { if (!ok(v.eta) && ok(t.eta)) set("eta", t.eta, "tip"); if (ok(v.eta)) set("P", v.HP * 0.746 / v.eta, "calc"); }
-    else if (ok(v.I) && ok(v.cos)) set("P", k3 * U * v.I * v.cos / 1000, "calc");
-    else if (ok(v.S) && ok(v.cos)) set("P", v.S * v.cos, "calc");
+    if (ok(v.HP)) { if (!ok(v.eta) && ok(t.eta)) set("eta", t.eta, "tip"); if (ok(v.eta)) calc("P", "P_HP"); }
+    else if (ok(v.I) && ok(v.cos)) calc("P", tri ? "P_I3" : "P_I1");
+    else if (ok(v.S) && ok(v.cos)) calc("P", "P_S");
   }
   if (ok(v.P) && ok(v.cos)) {
-    if (!ok(v.S)) set("S", v.P / v.cos, "calc");
-    if (!ok(v.Q)) set("Q", v.P * Math.tan(Math.acos(v.cos)), "calc");
-    if (!ok(v.I)) set("I", v.P * 1000 / (k3 * U * v.cos), "calc");
+    if (!ok(v.S)) calc("S", "S");
+    if (!ok(v.Q)) calc("Q", "Q");
+    if (!ok(v.I)) calc("I", tri ? "I3" : "I1");
   }
-  return { ...c, v, o };
+  return { ...c, v, o, err };
 }
 
 export function fasesTotal(cs) {
