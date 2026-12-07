@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cálculo eléctrico</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#0b6e63">
+<style>
+:root{--bg:#f5f6f3;--sf:#fff;--ink:#1b2220;--mut:#5d6965;--ln:#d6dbd7;--ac:#0b6e63;--tip:#b4531a;--calc:#5d6965;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#121715;--sf:#1a211f;--ink:#e6ebe8;--mut:#9aa7a2;--ln:#303a37;--ac:#4cc0b0;--tip:#f0a36d;--calc:#9aa7a2}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+main{max-width:1150px;margin:auto;padding:16px 0 40px}h1{font-size:21px;margin:8px 0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:10px 12px;margin:10px 0}
+label{display:flex;flex-direction:column;font-size:12.5px;color:var(--mut)}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:5px;padding:4px 6px;width:86px}
+input.w{width:150px}.w{overflow-x:auto;border:1px solid var(--ln);border-radius:8px;background:var(--sf)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{padding:5px 7px;border-bottom:1px solid var(--ln);white-space:nowrap;text-align:left}
+td.n{text-align:right;font-variant-numeric:tabular-nums}.tip{color:var(--tip)}.calc{color:var(--calc);font-style:italic}
+td input.tip::placeholder{color:var(--tip)}td input.calc::placeholder{color:var(--calc)}
+button{font:inherit;background:var(--ac);color:var(--bg);border:0;border-radius:6px;padding:7px 12px;cursor:pointer;font-weight:600}
+button.s{background:none;color:var(--ac);border:1px solid var(--ac)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac)}
+.k{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.k div{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:6px 14px}.k b{display:block;font-size:19px}.k span{font-size:12.5px;color:var(--mut)}
+p.note{font-size:13px;color:var(--mut)}
+</style></head><body><main>
+<h1>Cálculo eléctrico de proyecto</h1>
+<div class="bar" id="cfg"></div>
+<div class="w"><table id="tb"></table></div>
+<div class="bar"><button id="add">Agregar carga</button><button class="s" id="bal">Recomendar equilibrio</button>
+<button class="s" id="md">Exportar informe (.md)</button><button class="s" id="sv">Guardar proyecto (.json)</button>
+<label>Abrir proyecto<input type="file" id="ld" accept=".json" class="w"></label></div>
+<div class="k" id="res"></div>
+<p class="note">Naranja: valor tomado de la base de valores típicos (data/tipicos.json). Gris cursiva: valor calculado. Texto normal: dato ingresado. Escribe un dato para fijarlo; borra la celda para volver al automático.</p>
+</main><script type="module" src="js/app.js"></script></body></html>
