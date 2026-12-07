@@ -18,14 +18,17 @@ td input.tip::placeholder{color:var(--tip)}td input.calc::placeholder{color:var(
 button{font:inherit;background:var(--ac);color:var(--bg);border:0;border-radius:6px;padding:7px 12px;cursor:pointer;font-weight:600}
 button.s{background:none;color:var(--ac);border:1px solid var(--ac)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac)}
 .k{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.k div{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:6px 14px}.k b{display:block;font-size:19px}.k span{font-size:12.5px;color:var(--mut)}
-p.note{font-size:13px;color:var(--mut)}
+h2{font-size:16px;margin:20px 0 6px}.err{color:#b3261e;font-size:12.5px}input.f{width:100%;min-width:260px}input.t{width:130px}p.note{font-size:13px;color:var(--mut)}
 </style></head><body><main>
 <h1>Cálculo eléctrico de proyecto</h1>
+<div class="bar"><button id="n0">Proyecto</button><button class="s" id="n1">Ajustes y nube</button></div>
+<div id="v0">
 <div class="bar" id="cfg"></div>
 <div class="w"><table id="tb"></table></div>
 <div class="bar"><button id="add">Agregar carga</button><button class="s" id="bal">Recomendar equilibrio</button>
 <button class="s" id="md">Exportar informe (.md)</button><button class="s" id="sv">Guardar proyecto (.json)</button>
 <label>Abrir proyecto<input type="file" id="ld" accept=".json" class="w"></label></div>
+<p class="note" id="bm"></p>
 <div class="k" id="res"></div>
 <p class="note">Naranja: valor tomado de la base de valores típicos (data/tipicos.json). Gris cursiva: valor calculado. Texto normal: dato ingresado. Escribe un dato para fijarlo; borra la celda para volver al automático.</p>
-</main><script type="module" src="js/app.js"></script></body></html>
+</div><div id="v1" hidden></div></main><script type="module" src="js/app.js"></script></body></html>

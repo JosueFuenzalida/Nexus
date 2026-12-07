@@ -20,5 +20,10 @@ Cargas monofásicas y trifásicas con autorellenado (ingresado > típico > calcu
 - `data/tipicos.json`: base de valores típicos editable. **Los valores incluidos son provisorios; reemplazar por los de la norma y anotar la fuente.**
 - `sw.js`: funcionamiento sin conexión. Al cambiar archivos, sube el número de versión `V`.
 
+## Ajustes y nube
+- Pestaña «Ajustes y nube»: constantes, fórmulas y tipos de carga editables (se guardan en este navegador; se pueden exportar/importar y guardar en GitHub).
+- Las fórmulas usan un evaluador restringido (ver `js/core/formulas.js`). Importar un `ajustes.json` ajeno aplica sus fórmulas: revísalas antes.
+- `js/core/nube.js` usa la API de contenidos de GitHub con un token propio. Para otro backend, reemplaza ese archivo manteniendo `leer`, `escribir` y `listar`.
+
 ## Pendiente (próximas etapas)
 Modo intervención (estado actual vs propuesto), horarios y simultaneidad, conductores y caída de tensión, protecciones, banco de condensadores, FV, guardado en GitHub por API, gráficos.
